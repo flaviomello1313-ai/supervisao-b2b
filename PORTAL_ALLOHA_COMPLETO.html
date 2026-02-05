@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Operação B2B – Portal Centralizado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --azul: #001F5C;
+            --verde: #00FF66;
+            --branco: #FFFFFF;
+            --cinza-claro: #F5F5F5;
+            --cinza: #E0E0E0;
+            --texto: #333333;
+        }
+        
+        body {
+            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, var(--branco) 100%);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+        
+        /* HEADER */
+        .header {
+            background: var(--azul);
+            color: var(--branco);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 31, 92, 0.15);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            right: -100px;
+            top: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 8px solid rgba(0, 255, 102, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin: 5px 0;
+        }
+        
+        .status {
+            display: inline-block;
+            background: var(--verde);
+            color: var(--azul);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* NAV TABS */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 3px solid var(--verde);
+            padding-bottom: 15px;
+        }
+        
+        .nav-tabs button {
+            padding: 12px 24px;
+            border: none;
+            background: var(--cinza-claro);
+            color: var(--azul);
+            cursor: pointer;
+            border-radius: 6px 6px 0 0;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .nav-tabs button:hover {
+            background: var(--verde);
+            color: var(--azul);
+        }
+        
+        .nav-tabs button.active {
+            background: var(--azul);
+            color: var(--verde);
+            border-bottom: 4px solid var(--verde);
+        }
+        
+        /* SEÇÕES */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .card {
+            background: var(--branco);
+            border-left: 5px solid var(--verde);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 31, 92, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0, 31, 92, 0.15);
+        }
+        
+        .card h3 {
+            color: var(--azul);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        .card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: var(--verde);
+            color: var(--azul);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn:hover {
+            background: var(--azul);
+            color: var(--verde);
+        }
+        
+        /* TABELAS */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 6px;
+            background: var(--branco);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            background: var(--azul);
+            color: var(--branco);
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--cinza);
+        }
+        
+        table tr:hover {
+            background: var(--cinza-claro);
+        }
+        
+        /* MÉTRICAS */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .metric-box {
+            background: linear-gradient(135deg, var(--azul) 0%, var(--azul) 100%);
+            color: var(--branco);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 31, 92, 0.15);
+        }
+        
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--verde);
+            margin: 10px 0;
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        /* SEÇÃO QUICK LINKS */
+        .quick-links {
+            background: linear-gradient(135deg, var(--azul) 0%, var(--azul) 100%);
+            color: var(--branco);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .quick-links h2 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .link-btn {
+            background: var(--verde);
+            color: var(--azul);
+            padding: 15px 20px;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .link-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 255, 102, 0.3);
+        }
+        
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--verde);
+        }
+        
+        .timeline-item {
+            margin-left: 80px;
+            padding-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--azul);
+            border: 4px solid var(--verde);
+        }
+        
+        .timeline-item h4 {
+            color: var(--azul);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .timeline-item p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: var(--azul);
+            color: var(--branco);
+            padding: 30px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 4px solid var(--verde);
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .header { padding: 40px 20px; }
+            .header h1 { font-size: 28px; }
+            .grid { grid-template-columns: 1fr; }
+            .nav-tabs { flex-direction: column; }
+            .metrics { grid-template-columns: 1fr; }
+            table { font-size: 12px; }
+            table th, table td { padding: 10px; }
+        }
+        
+        /* PRINT */
+        @media print {
+            .nav-tabs { display: none; }
+            body { background: white; }
+            .card { box-shadow: none; border: 1px solid var(--cinza); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <h1>🎯 OPERAÇÃO B2B – SUPERVISÃO</h1>
+            <p>Plano Operacional Centralizado</p>
+            <p style="font-size: 13px; opacity: 0.8;">Padrão Alloha | Executável | Documento Vivo</p>
+            <div class="status">✓ Pronto para Implementação</div>
+        </div>
+    </div>
+    
+    <!-- CONTAINER -->
+    <div class="container">
+        <!-- QUICK LINKS -->
+        <div class="quick-links">
+            <h2>📥 ACESSO RÁPIDO – DOWNLOADS</h2>
+            <div class="links-grid">
+                <a href="#" class="link-btn">📊 Excel Executável</a>
+                <a href="#" class="link-btn">📄 Notion Template</a>
+                <a href="#" class="link-btn">🎨 Fluxograma SVG</a>
+                <a href="#" class="link-btn">🎬 Roadmap 30–60–90</a>
+                <a href="#" class="link-btn">🎤 Deck Gerente</a>
+                <a href="#" class="link-btn">📋 Guia Início</a>
+            </div>
+        </div>
+        
+        <!-- NAV TABS -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showSection('dashboard')">📊 Dashboard</button>
+            <button class="tab-btn" onclick="showSection('diagnostico')">🔍 Diagnóstico</button>
+            <button class="tab-btn" onclick="showSection('governanca')">⚙️ Governança</button>
+            <button class="tab-btn" onclick="showSection('backlog')">📋 Backlog</button>
+            <button class="tab-btn" onclick="showSection('roadmap')">🚀 Roadmap</button>
+            <button class="tab-btn" onclick="showSection('kpis')">📈 KPIs</button>
+            <button class="tab-btn" onclick="showSection('checklist')">✅ Checklist</button>
+            <button class="tab-btn" onclick="showSection('guia')">❓ Como Usar</button>
+        </div>
+        
+        <!-- SEÇÃO 1: DASHBOARD -->
+        <div id="dashboard" class="section active">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">📊 Dashboard Operacional</h2>
+            
+            <div class="metrics">
+                <div class="metric-box">
+                    <div class="metric-label">TRIAGEM – Acurácia</div>
+                    <div class="metric-value">82%</div>
+                    <div class="metric-label">Meta: 90%</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">RETRABALHO</div>
+                    <div class="metric-value">9%</div>
+                    <div class="metric-label">Meta: <5%</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">BACKOFFICE – SLA</div>
+                    <div class="metric-value">92%</div>
+                    <div class="metric-label">Meta: 95%</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">AGING SUAP</div>
+                    <div class="metric-value">4.2d</div>
+                    <div class="metric-label">Meta: <3d</div>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>🎯 Status Geral</h3>
+                    <p><strong>Fase:</strong> Pré-execução (pronto para segunda)</p>
+                    <p><strong>Áreas:</strong> 4 (Atendimento, BO, CX, SUAP)</p>
+                    <p><strong>Tempo:</strong> 90 dias (3 fases)</p>
+                    <p style="margin-top: 15px; font-size: 12px; color: #00AA00; font-weight: bold;">✓ Todos os artefatos prontos</p>
+                </div>
+                <div class="card">
+                    <h3>📅 Próximos Passos</h3>
+                    <p><strong>Segunda 08:00:</strong> Reunião com gerente</p>
+                    <p><strong>Segunda 10:00:</strong> Reunião com leads</p>
+                    <p><strong>Seg–Sex:</strong> Daily operacional (15 min)</p>
+                    <p><strong>Sexta 10:00:</strong> Weekly tática #1</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO 2: DIAGNÓSTICO -->
+        <div id="diagnostico" class="section">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">🔍 Diagnóstico AS IS</h2>
+            <p style="margin-bottom: 20px; color: #666;">Mapa de dores principais (top 5) e oportunidades de melhoria identificadas.</p>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Área</th>
+                            <th>Processo</th>
+                            <th>Dor Principal</th>
+                            <th>Impacto</th>
+                            <th>Autonomia (0-5)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CX/Triagem</strong></td>
+                            <td>Classificação entrada</td>
+                            <td>Retrabalho (vai-volta)</td>
+                            <td><span style="color: red;">Alto</span></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Atendimento</strong></td>
+                            <td>Descontos B2B</td>
+                            <td>Delays em aprovação</td>
+                            <td><span style="color: orange;">Médio</span></td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backoffice</strong></td>
+                            <td>Priorização fila</td>
+                            <td>Fila parada, aging alto</td>
+                            <td><span style="color: red;">Alto</span></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SUAP/Integ.</strong></td>
+                            <td>Sincronização ATRIX↔SUAP</td>
+                            <td>Duplicação dados</td>
+                            <td><span style="color: orange;">Médio</span></td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card" style="margin-top: 20px; background: #FFF5CC; border-left-color: #FFA500;">
+                <h3 style="color: #CC8800;">💡 Oportunidades Quick Win (Semana 1)</h3>
+                <p>✓ Criar matriz de critério de triagem (impacto: retrabalho ↓30%)</p>
+                <p>✓ Dashboard aging SUAP em Excel (impacto: fila visível, reduz delays)</p>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO 3: GOVERNANÇA -->
+        <div id="governanca" class="section">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">⚙️ Governança & Ritos</h2>
+            
+            <h3 style="color: var(--azul); margin-top: 25px; margin-bottom: 15px;">Cadência de Reuniões</h3>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rito</th>
+                            <th>Frequência</th>
+                            <th>Duração</th>
+                            <th>Pauta Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Daily Operacional</strong></td>
+                            <td>Seg–Sex 8:30am</td>
+                            <td>15 min</td>
+                            <td>Bloqueios, Outliers, Fila crítica</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weekly Tática</strong></td>
+                            <td>Seg 10:00am</td>
+                            <td>45 min</td>
+                            <td>Volume, gargalos, decisões</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monthly Steering</strong></td>
+                            <td>1ª seg 14:00</td>
+                            <td>60 min</td>
+                            <td>KPIs, roadmap, ajustes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3 style="color: var(--azul); margin-top: 25px; margin-bottom: 15px;">RACI Simplificado</h3>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Atividade</th>
+                            <th>R (Responsável)</th>
+                            <th>A (Accountable)</th>
+                            <th>C (Consulta)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Triagem entrada</td>
+                            <td>Atendente CX</td>
+                            <td>Lead CX</td>
+                            <td>Supervisor</td>
+                        </tr>
+                        <tr>
+                            <td>Priorização fila SUAP</td>
+                            <td>Lead BO</td>
+                            <td>Supervisor</td>
+                            <td>Compliance</td>
+                        </tr>
+                        <tr>
+                            <td>Decisão Super Outlier</td>
+                            <td>Supervisor</td>
+                            <td>Gerente</td>
+                            <td>Partes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO 4: BACKLOG -->
+        <div id="backlog" class="section">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">📋 Backlog Dinâmico</h2>
+            <p style="margin-bottom: 20px; color: #666;">Priorização matriz Impacto × Esforço. Atualiza semanalmente (sexta PM).</p>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Categoria</th>
+                            <th>Item</th>
+                            <th>Impacto</th>
+                            <th>Esforço</th>
+                            <th>P.</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #CCFFCC;">
+                            <td>BK-001</td>
+                            <td><strong>Backlog</strong></td>
+                            <td>Matriz triagem CX</td>
+                            <td>Alto</td>
+                            <td>Médio</td>
+                            <td><strong>P.1</strong></td>
+                            <td>🟢 Planejamento</td>
+                        </tr>
+                        <tr style="background: #FFFFCC;">
+                            <td>OL-001</td>
+                            <td><strong>Outlier</strong></td>
+                            <td>Regra priorização SUAP</td>
+                            <td>Alto</td>
+                            <td>Baixo</td>
+                            <td><strong>P.1</strong></td>
+                            <td>🟡 Em exec.</td>
+                        </tr>
+                        <tr style="background: #FFCCCC;">
+                            <td>SO-001</td>
+                            <td><strong>Super Outlier</strong></td>
+                            <td>Cliente X erro SUAP</td>
+                            <td>Muito Alto</td>
+                            <td>Médio</td>
+                            <td><strong>P.1</strong></td>
+                            <td>🔴 Bloqueado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 12px; color: #666;">
+                <strong>Legenda:</strong> P.1 = Fazer AGORA (Alto impacto, baixo esforço) | 
+                P.2 = Sprint semanal | P.3 = Depois | P.4 = Considerar
+            </p>
+        </div>
+        
+        <!-- SEÇÃO 5: ROADMAP -->
+        <div id="roadmap" class="section">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">🚀 Roadmap 30–60–90 Dias</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>FASE 1 (Semanas 1–4)</h4>
+                    <p><strong>Imersão + Rápida Estabilização</strong></p>
+                    <p>Diagnosticar, estabelecer ritmo, validar Quick Wins</p>
+                    <p style="margin-top: 10px; font-size: 13px; color: var(--verde); font-weight: bold;">
+                        ✓ Diagnóstico | ✓ Daily | ✓ 2 Quick Wins | ✓ Backlog priorizado
+                    </p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h4>FASE 2 (Semanas 5–8)</h4>
+                    <p><strong>Autonomia + Integração</strong></p>
+                    <p>Criar autonomia para líderes, testar automação</p>
+                    <p style="margin-top: 10px; font-size: 13px; color: var(--verde); font-weight: bold;">
+                        ✓ Guia BO | ✓ Triagem 90%+ | ✓ 1ª integração auto | ✓ Dashboard
+                    </p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h4>FASE 3 (Semanas 9–12)</h4>
+                    <p><strong>Scaling + Melhoria Contínua</strong></p>
+                    <p>Modelo sustentável, automações expandidas</p>
+                    <p style="margin-top: 10px; font-size: 13px; color: var(--verde); font-weight: bold;">
+                        ✓ +2 automações | ✓ KPIs tempo real | ✓ Modelo rodando
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO 6: KPIs -->
+        <div id="kpis" class="section">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">📈 KPIs & Métricas de Sucesso</h2>
+            
+            <div class="grid">
+                <div class="card" style="background: #E8F5FF;">
+                    <h3 style="color: var(--azul);">🔹 TRIAGEM / CX</h3>
+                    <p><strong>Acurácia:</strong> 82% → 92% ↑</p>
+                    <p><strong>Retrabalho:</strong> 9% → <5% ↓</p>
+                    <p><strong>Tempo triagem:</strong> 7 min → <5 min ↓</p>
+                </div>
+                
+                <div class="card" style="background: #FFF8E8;">
+                    <h3 style="color: #CC8800;">🔹 ATENDIMENTO</h3>
+                    <p><strong>FCR:</strong> 65% → 70% ↑</p>
+                    <p><strong>TMA:</strong> 18 min → <15 min ↓</p>
+                    <p><strong>CSAT:</strong> 78% → 80% ↑</p>
+                </div>
+                
+                <div class="card" style="background: #E8F5E8;">
+                    <h3 style="color: #008800;">🔹 BACKOFFICE</h3>
+                    <p><strong>SLA%:</strong> 92% → 96% ↑</p>
+                    <p><strong>Aging:</strong> 4.2d → <2d ↓</p>
+                    <p><strong>Produtividade:</strong> +10%/mês ↑</p>
+                </div>
+                
+                <div class="card" style="background: #E8E8F5;">
+                    <h3 style="color: #000088;">🔹 SUAP / INTEG.</h3>
+                    <p><strong>Taxa Sync:</strong> 97% → 98% ↑</p>
+                    <p><strong>Latência:</strong> <4h (OK) ✓</p>
+                    <p><strong>Fila:</strong> 120 → <80 itens ↓</p>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 20px; background: #F0F0F0; border-left-color: var(--azul);">
+                <h3 style="color: var(--azul);">🎯 Objetivo Geral – 90 Dias</h3>
+                <p style="font-size: 16px; color: var(--azul); font-weight: bold;">
+                    Operação 25%+ mais eficiente, com leads tendo autonomia decisória data-driven
+                </p>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO 7: CHECKLIST -->
+        <div id="checklist" class="section">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">✅ Checklist 4 Semanas</h2>
+            
+            <div class="card" style="background: #FFFACD; border-left-color: var(--verde); margin-bottom: 15px;">
+                <h3 style="color: #CC8800;">📅 SEMANA 1 (10–14/02)</h3>
+                <p>☐ Seg 08:00 – Reunião com gerente</p>
+                <p>☐ Seg 10:00 – Reunião com leads</p>
+                <p>☐ Seg–Sex – Diagnóstico (entrevistas 1:1)</p>
+                <p>☐ Seg–Sex – Daily operacional (começa!)</p>
+                <p>☐ Sex 10:00 – Weekly tática #1</p>
+            </div>
+            
+            <div class="card" style="background: #E0F5FF; border-left-color: var(--verde); margin-bottom: 15px;">
+                <h3 style="color: #0066CC;">📅 SEMANA 2 (17–21/02)</h3>
+                <p>☐ Implementar ritos (Daily + Weekly + Monthly)</p>
+                <p>☐ RACI claro + papéis aceitos</p>
+                <p>☐ Backlog priorizado (10–15 itens)</p>
+                <p>☐ Quick Win #1: Matriz triagem</p>
+                <p>☐ Quick Win #2: Dashboard aging</p>
+            </div>
+            
+            <div class="card" style="background: #E8F5E8; border-left-color: var(--verde); margin-bottom: 15px;">
+                <h3 style="color: #008800;">📅 SEMANA 3 (24–28/02)</h3>
+                <p>☐ Guia de decisão rápida (BO)</p>
+                <p>☐ Validar triagem (teste acurácia 90%+)</p>
+                <p>☐ Relatório automático (teste)</p>
+                <p>☐ Identificar pontos automação SUAP</p>
+                <p>☐ Comunicar ganhos com equipe</p>
+            </div>
+            
+            <div class="card" style="background: #F0E8F5; border-left-color: var(--verde);">
+                <h3 style="color: #660066;">📅 SEMANA 4 (03–07/03)</h3>
+                <p>☐ Consolidar rotinas (daily + weekly automáticos)</p>
+                <p>☐ Dashboard integrado (4 áreas)</p>
+                <p>☐ KPIs validados (primeiros ganhos)</p>
+                <p>☐ Plano 30–60–90 dias finalizado</p>
+                <p>☐ Comunicação final com equipe</p>
+            </div>
+        </div>
+        
+        <!-- SEÇÃO 8: GUIA DE USO -->
+        <div id="guia" class="section">
+            <h2 style="color: var(--azul); margin-bottom: 20px;">❓ Como Usar Este Portal</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>📊 Excel Executável</h3>
+                    <p><strong>Quando:</strong> Atualiza sexta PM</p>
+                    <p><strong>Onde:</strong> Google Drive (acesso compartilhado)</p>
+                    <p><strong>5 Abas:</strong> Diagnóstico, Backlog, Roadmap, Dashboard, Checklist</p>
+                    <button class="btn" onclick="alert('Baixe o arquivo: SUPERVISAO_B2B_ALLOHA_EXECUTAVEL.xlsx')">Como Usar</button>
+                </div>
+                
+                <div class="card">
+                    <h3>📄 Notion Template</h3>
+                    <p><strong>Setup:</strong> 30 min (primeira vez)</p>
+                    <p><strong>Onde:</strong> Seu workspace Notion</p>
+                    <p><strong>Copie:</strong> Conteúdo do arquivo markdown</p>
+                    <button class="btn" onclick="alert('Passo a passo: veja GUIA_PORTAL_ONLINE.md')">Instruções</button>
+                </div>
+                
+                <div class="card">
+                    <h3>🎨 Fluxograma Visual</h3>
+                    <p><strong>Formato:</strong> SVG (genérico)</p>
+                    <p><strong>Use:</strong> Para apresentações, documentos</p>
+                    <p><strong>Adapte:</strong> Nomes, gargalos, seu contexto</p>
+                    <button class="btn" onclick="alert('Abra em navegador ou edite em Figma')">Abrir</button>
+                </div>
+                
+                <div class="card">
+                    <h3>📈 Roadmap 30–60–90</h3>
+                    <p><strong>Formato:</strong> HTML responsivo</p>
+                    <p><strong>Compartilhe:</strong> Link com gerente/stakeholders</p>
+                    <p><strong>Imprima:</strong> Ctrl+P → PDF</p>
+                    <button class="btn" onclick="alert('Abra em navegador, imprima como PDF')">Ver Roadmap</button>
+                </div>
+                
+                <div class="card">
+                    <h3>🎤 Deck Executivo</h3>
+                    <p><strong>Quando:</strong> Seg 08:00 apresentar ao gerente</p>
+                    <p><strong>Formato:</strong> HTML (1 página)</p>
+                    <p><strong>Imprima:</strong> 1 cópia por pessoa</p>
+                    <button class="btn" onclick="alert('Ctrl+P → Salve como PDF → Imprima')">Como Usar</button>
+                </div>
+                
+                <div class="card">
+                    <h3>🌐 Portal Online</h3>
+                    <p><strong>Você está aqui!</strong></p>
+                    <p><strong>Compartilhe:</strong> Link deste portal com equipe</p>
+                    <p><strong>Atualize:</strong> Conteúdo conforme evolui</p>
+                    <button class="btn" onclick="copyLink()">Copiar Link Portal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <div class="footer">
+        <p><strong>🎯 OPERAÇÃO B2B – SUPERVISÃO</strong></p>
+        <p>Portal Centralizado | Padrão Alloha | Atualizado em tempo real</p>
+        <p style="margin-top: 15px; font-size: 11px; color: #AAA;">Compartilhe este link com sua equipe para acesso centralizado a todos os artefatos</p>
+    </div>
+    
+    <!-- SCRIPTS -->
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(s => s.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        function copyLink() {
+            const link = window.location.href;
+            navigator.clipboard.writeText(link).then(() => {
+                alert('✓ Link copiado para a área de transferência!\n\nCompartilhe com sua equipe.');
+            });
+        }
+    </script>
+</body>
+</html>
